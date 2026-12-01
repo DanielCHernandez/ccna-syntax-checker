@@ -54,13 +54,13 @@ together.
 - [11.10.1 – Design and Implement a VLSM Addressing Scheme](https://itexamanswers.net/11-10-1-packet-tracer-design-and-implement-a-vlsm-addressing-scheme-instructions-answer.html)
 - Same shape: 2 routers (serial link), 4 switches, 4 PCs. Router-to-router
   routing treated as pre-configured and working (deterministic "second
-  device" pattern). 11.9.3 / 11.10.1 are randomized — Scenario 1 only (see
+  device" pattern). 11.9.3 / 11.10.1 are randomized — all three scenarios, built as separate labs (see
   decision 2). 11.10.1's scripts configure no routing yet expect cross-LAN
   pings.
 - **Capture needed:** a ping across two routers (first-packet loss?).
 
 ### 4. IPv6
-- [10.4.3 – Basic Device Configuration](https://itexamanswers.net/10-4-3-packet-tracer-basic-device-configuration-instructions-answer.html) (randomized — use the published College / Class-B sample)
+- [10.4.3 – Basic Device Configuration](https://itexamanswers.net/10-4-3-packet-tracer-basic-device-configuration-instructions-answer.html) (randomized — all three scenarios as separate labs, see decision 2)
 - [12.6.6 – Configure IPv6 Addressing](https://itexamanswers.net/12-6-6-packet-tracer-configure-ipv6-addressing-answers.html) (web-browser test skipped)
 - [12.9.1 – Implement a Subnetted IPv6 Addressing Scheme](https://itexamanswers.net/12-9-1-packet-tracer-implement-a-subnetted-ipv6-addressing-scheme-answers.html) (SLAAC on PCs, `ipv6 route ... Serial0/0/0`)
 - PC object gains IPv6 fields — extend the existing `{ ip, mask, gateway }`
@@ -97,6 +97,9 @@ together.
    questions sit in a panel with each answer hidden until clicked (like
    task hints); tasks check that the right addresses actually got
    configured. (Not "skip", which would give the subnetting away.)
-2. **Randomized labs** (10.4.3, 11.9.3, 11.10.1): Scenario 1 only, or all
-   three scenarios as separate labs?
+2. ✅ **Randomized labs** (10.4.3, 11.9.3, 11.10.1) — decided 2026-12-01:
+   build **all three scenarios** for each, as separate labs (not Scenario
+   1 only). Each scenario's addressing must come from the real published
+   answer pages — check each scenario is actually published before
+   building it.
 3. **17.7.6:** port just the PC/router faults, or leave it out?
