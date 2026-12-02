@@ -38,6 +38,10 @@ or `Site-v20/index.html` from Finder.
 
 ## v1.44.0 — New Home Lab 16.5.1 (Secure Network Devices); ISR4321 router model
 
+**Result (2026-12-02): all passed.** Run from an expanded 42-step version of
+the list below (given in chat). Not confirmed either way: whether the Remote PC
+ping task's tag reads "RemotePC" (no space) instead of "Remote PC".
+
 Open the main link (https://danielchernandez.github.io/ccna-syntax-checker/) once pushed, or `Syn-Checker v1.44.0/terminal-v1.44.0.html`.
 
 1. Home Labs → "16.5.1 — Secure Network Devices". Device buttons: RTR-A,
