@@ -10,7 +10,10 @@ change.
 **Built (9):** 2.5, 2.7, 2.5+2.7 combined, 2.9.1, 10.1, 10.3, 10.3.5, 16.4.6,
 16.5.1 (v1.44.0).
 
-**Next:** 11.5.5 (batch 2).
+**Next:** 11.5.5 (batch 2) — waiting on captures, see its section.
+
+**On a branch, not merged:** v1.44.1 (`v1.44.1-cli-height` — Home Labs CLI
+height matches the Tasks box; waiting on hand testing, incl. iPad).
 
 **Not portable (skipped):** every "Physical Mode" lab (cabling — this tool
 never simulates cabling); 1.0.5 and 1.5.x (exploring the Packet Tracer
@@ -47,6 +50,21 @@ together.
 - CustomerRouter, 2 LAN switches, PC-A, PC-B; ISP side pre-set (diagram only).
 - Part 1 is paper subnetting (/26) — see decision 1.
 - Router needs Serial0/1/0.
+- **Researched 2026-12-02** (page summary — open the page to check):
+  192.168.0.0/24 → /26: LAN-A 192.168.0.0 (router G0/0 .1, switch .2,
+  PC-A .62), LAN-B 192.168.0.64 (router G0/1 .65, switch .66, PC-B .126),
+  .128 and .192 spare. S0/1/0 209.165.201.2/30 (ISPRouter .1). Passwords
+  Class123 (enable secret) / Cisco123 (console). Part 3 pings: PC-A →
+  .1, PC-B → .65, PC-A → PC-B. Answer script has no clock rate on S0/1/0.
+- **Blocked on captures** (asked for 2026-12-02), from the real activity:
+  1. Topology screenshot with port labels (Options → Preferences →
+     "Always Show Port Labels") — the page shows cabling only as an image.
+  2. Untouched CustomerRouter: `enable`, `show ip interface brief` — no
+     existing router model has Serial0/1/0 (1941 model has S0/0/0-1).
+  3. Then `interface serial 0/1/0`, `ip address 209.165.201.2
+     255.255.255.252`, `no shutdown`, `end`, `show ip interface brief` —
+     does the serial come up on its own (ISP side pre-configured)?
+  4. Optional: the model line + interface lines from `show version`.
 
 ### 3. Two-router subnetting
 - [11.7.5 – Subnetting Scenario](https://itexamanswers.net/11-7-5-packet-tracer-subnetting-scenario-instruction-answers.html)
