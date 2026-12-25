@@ -15,6 +15,34 @@ shouldn't need to ask for this again.
 
 ---
 
+## v1.44.1 — Home Labs: the CLI now ends exactly where the Tasks box ends
+
+**Tested 2026-12-24 by hand on the Mac — passed** (step 9, the iPad, follows once this is live).
+
+Open `Syn-Checker v1.44.1/terminal-v1.44.1.html`, or the main link.
+
+1. Home Labs → "16.5.1 — Secure Network Devices", text size Default.
+   Click RTR-A. The bottom edge of the typing line (`Router>`) lines up
+   exactly with the bottom edge of the Tasks box on the right.
+2. Click SW-1, then PC → Command Prompt — both still line up. PC → IP
+   Configuration: the form is its normal size (it does not stretch).
+3. Back on RTR-A, change the Text size dropdown through every size
+   (Smaller … Huge). At each size the two bottoms still line up.
+4. At Default, type `show ip interface brief` 5–6 times — the terminal
+   scrolls, the newest output stays in view, and the boxes don't move.
+5. At Huge, with the page scrolled to the top, check you can still see
+   (or reach with a short scroll) the typing line and type into it.
+6. Pick a small lab (2.5 — Configure Initial Switch Settings): the
+   Tasks box is the same height as in 16.5.1 (empty space below the few
+   tasks), and the CLI lines up with it.
+7. Click Show Topology, then Hide Topology — still lined up both ways.
+8. Make the browser window narrower and wider — still lined up.
+9. On the iPad: steps 1–3 (this is the one I couldn't test).
+10. Regression: Guided Practice — one exercise end to end; its terminal
+    is the normal size (this change is Home Labs only).
+
+---
+
 ## Site v20 update (2026-11-01) — text-size dropdown, Collapse button at the end of each section
 
 Open https://danielchernandez.github.io/ccna-syntax-checker/Site-v20/ once pushed (on the iPad too),

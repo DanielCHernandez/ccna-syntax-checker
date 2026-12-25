@@ -46,3 +46,7 @@ tests look for Chrome in its Windows location; set `CHROME` to another
 Chromium browser's path to use that instead — e.g. on a PC where policy
 blocks Chrome's remote debugging ("Not allowed"):
 `CHROME="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"`.
+- `cli-height.mjs <chrome-profile-dir> <url>` — (v1.44.1) Home Labs: the CLI
+  (terminal + typing line) ends within 1px of the Tasks box at all six text
+  sizes, for a router, a switch and a PC Command Prompt, in 16.5.1 and 2.5.
+  27 checks. Chrome hangs here; run with `CHROME=` set to Edge's msedge.exe.

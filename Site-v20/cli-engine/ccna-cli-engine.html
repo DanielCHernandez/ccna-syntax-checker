@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CCNA CLI Engine — v1.44.0</title>
+<title>CCNA CLI Engine — v1.44.1</title>
 <style>
   :root {
     --bg: #0c0f0a;
@@ -179,7 +179,7 @@
      just to see the input row beneath the terminal. */
   body.textsize-largest .pt-task-col,
   body.textsize-huge .pt-task-col {
-    max-height: 300px;
+    height: 300px;
   }
   .terminal .line-error { color: var(--error); }
   .terminal .line-prompt { color: var(--accent); }
@@ -269,8 +269,11 @@
        made independently scrollable instead, matching the pattern
        already used for .terminal below — the terminal/input-row stays
        put and only this panel scrolls internally. Height picked to
-       roughly match .terminal (420px) plus the input-row beneath it. */
-    max-height: 464px;
+       roughly match .terminal (420px) plus the input-row beneath it.
+       v1.44.1: a fixed height now (was max-height), so the box is the
+       same size in every lab, however few tasks it has — the CLI is
+       stretched to end exactly where this box ends (syncPtCliHeight). */
+    height: 464px;
     overflow-y: auto;
   }
   .pt-task-header {
@@ -569,7 +572,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>CCNA CLI Engine — v1.44.0</h1>
+    <h1>CCNA CLI Engine — v1.44.1</h1>
     <p>Type commands as you would on a real device — Tab completes partial words. Type <span class="hint">?commands</span> to see exact syntax for this version.</p>
   </header>
 
@@ -1005,7 +1008,7 @@ copy running-config startup-config</pre>
        cannot be selected.
    ============================================================ */
 
-const IOS_ENGINE_VERSION = "1.44.0";
+const IOS_ENGINE_VERSION = "1.44.1";
 
 /* ---------------------------------------------------------
    1. DEVICE STATE
@@ -8208,6 +8211,7 @@ function refreshTopModeVisibility() {
     numsysPanel.style.display = "none";
     subnetPanel.style.display = "none";
     ptPanel.style.display = "block";
+    syncPtCliHeight(); // v1.44.1: sizes can only be measured once the panel shows
   } else {
     cliOnlyEls.forEach(function (el) { if (el) el.style.display = ""; });
     numsysPanel.style.display = "none";
@@ -8736,6 +8740,10 @@ function applyTextSize(value) {
       el.style.zoom = inverseZoom;
       el.style.fontSize = scaledPx;
     });
+  // v1.44.1: re-line-up the Home Labs CLI with its Tasks box. Deferred,
+  // because this also runs once at page load, before the Home Labs code
+  // further down has been set up.
+  setTimeout(function () { syncPtCliHeight(); }, 0);
 
   // v1.42.0: the Guided Practice instruction bar had the same iPad
   // problem — reported on a real iPad that at "Huge" the step's
@@ -10576,7 +10584,38 @@ function refreshPtActivePanel() {
   } else {
     refreshPtPrompt();
   }
+  syncPtCliHeight();
 }
+
+// v1.44.1: per direction, the CLI (terminal + typing line) ends exactly
+// where the Tasks box beside it ends. A fixed CSS height can't do this:
+// the text-size control zooms the Tasks box but deliberately cancels the
+// zoom on the terminal itself (see applyTextSize), so at any size but
+// Default the two drifted apart — the Tasks box grew, the terminal
+// didn't. Instead this measures both on screen and sets the terminal's
+// height to close the gap. It tries two heights and measures how far the
+// bottom actually moves, rather than assuming how zoom converts pixels,
+// because desktop browsers and iPad Safari apply zoom differently.
+// Covers a router/switch's terminal and a PC's Command Prompt; a PC's
+// IP Configuration form is left at its natural size.
+function syncPtCliHeight() {
+  if (ptPanel.style.display === "none") return;
+  let area = null, term = null;
+  if (ptCliArea.style.display !== "none") { area = ptCliArea; term = ptTerminalEl; }
+  else if (ptPcCmdArea.style.display !== "none") { area = ptPcCmdArea; term = document.getElementById("ptPcTerminal"); }
+  if (!area) return;
+  const taskCol = document.querySelector(".pt-task-col");
+  const target = taskCol.getBoundingClientRect().bottom;
+  const keepScroll = term.scrollTop >= term.scrollHeight - term.clientHeight - 2;
+  term.style.height = "200px";
+  const bottomA = area.getBoundingClientRect().bottom;
+  term.style.height = "300px";
+  const perPx = (area.getBoundingClientRect().bottom - bottomA) / 100;
+  if (!(perPx > 0) || !(target > 0)) { term.style.height = ""; return; }
+  term.style.height = Math.max(120, Math.round(200 + (target - bottomA) / perPx)) + "px";
+  if (keepScroll) term.scrollTop = term.scrollHeight;
+}
+window.addEventListener("resize", function () { syncPtCliHeight(); });
 
 function renderPtPcPanel() {
   const pc = ptDevices[ptActiveDeviceId];

@@ -12,8 +12,9 @@ change.
 
 **Next:** 11.5.5 (batch 2) — waiting on captures, see its section.
 
-**On a branch, not merged:** v1.44.1 (`v1.44.1-cli-height` — Home Labs CLI
-height matches the Tasks box; waiting on hand testing, incl. iPad).
+**Merged 2026-12-24:** v1.44.1 (Home Labs CLI height matches the Tasks box) —
+tested on the Mac; iPad check pending. Branch `v1.45.0-testing` (11.5.5,
+built 2026-11-01 on the home Mac) still needs to be rebased onto it.
 
 **Not portable (skipped):** every "Physical Mode" lab (cabling — this tool
 never simulates cabling); 1.0.5 and 1.5.x (exploring the Packet Tracer
